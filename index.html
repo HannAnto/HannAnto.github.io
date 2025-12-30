@@ -1,0 +1,75 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Taschenrechner</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <link rel="manifest" href="manifest.json">
+
+        <script>
+            function appendOperation(element) {
+                document.getElementById("box").innerHTML += element;
+            }
+
+            function result() {
+                let box = document.getElementById("box");
+                let result = eval(box.innerHTML);
+                box.innerHTML = result;
+            }
+
+            function deleteCom() {
+                let box = document.getElementById("box");
+                if (box.innerHTML.endsWith(" ")){
+                    box.innerHTML = box.innerHTML.slice(0, -3);
+                }else{
+                    box.innerHTML = box.innerHTML.slice(0, -1);
+            }
+            }
+
+            function deleteAll() {
+                let box = document.getElementById("box");
+                box.innerHTML = "";
+            }
+        </script>
+
+    </head>
+
+    <body>
+        <div id="box"></div>
+        <table>
+            <tr>
+                <td onclick="deleteAll()">AC</td>
+                <td onclick="appendOperation('(')">(</td>
+                <td onclick="appendOperation(')')">)</td>
+                <td onclick="deleteCom()">DEL</td>
+            </tr>
+            <tr>
+                <td onclick="appendOperation(7)">7</td>
+                <td onclick="appendOperation(8)">8</td>
+                <td onclick="appendOperation(9)">9</td>
+                <td class="action" onclick="appendOperation(' / ')">/</td>
+            </tr>
+            <tr>
+                <td onclick="appendOperation(4)">4</td>
+                <td onclick="appendOperation(5)">5</td>
+                <td onclick="appendOperation(6)">6</td>
+                <td class="action" onclick="appendOperation(' * ')">x</td>
+            </tr>
+            <tr>
+                <td onclick="appendOperation(1)">1</td>
+                <td onclick="appendOperation(2)">2</td>
+                <td onclick="appendOperation(3)">3</td>
+                <td class="action" onclick="appendOperation(' - ')">-</td>
+            </tr>
+            <tr>
+                <td onclick="appendOperation('.')">,</td>
+                <td onclick="appendOperation(0)">0</td>
+                <td id="result" onclick="result()">=</td>
+                <td class="action" onclick="appendOperation(' + ')">+</td>
+            </tr>
+        </table>
+    </body>
+</html>
